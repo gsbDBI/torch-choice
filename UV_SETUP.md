@@ -70,7 +70,7 @@ uv venv --python 3.12
 
 # Install dependencies first, then torch-choice from source
 # Note: Always quote version constraints to prevent shell interpretation
-uv pip install "numpy>=1.22,<2.0" "termcolor>=1.1.0" "scikit-learn" "pandas>=1.4.3" "tabulate>=0.8.10" "torch>=1.12.0" "pytorch-lightning>=1.6.3"
+uv pip install "numpy>=1.22" "termcolor>=1.1.0" "scikit-learn" "pandas>=1.4.3" "tabulate>=0.8.10" "torch>=1.12.0" "pytorch-lightning>=1.6.3"
 uv pip install -e .
 
 # Or install everything together using pyproject.toml
