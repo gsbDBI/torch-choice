@@ -1,6 +1,12 @@
 name: run pytest
 
-on: [push]
+# Test every pull request, including those from forks, and every push to main.
+# The trigger is `pull_request`, not `pull_request_target`: the tests need no
+# secrets, so pull requests from forks run with a read-only token.
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 jobs:
   build:
@@ -8,9 +14,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # No `ref:` on purpose, so the commit that triggered the run is what gets
+      # tested. For a pull request, that is the pull request merged into its
+      # base branch.
       - uses: actions/checkout@v3
-        with:
-          ref: main
 
       - name: Install uv
         uses: astral-sh/setup-uv@v6
